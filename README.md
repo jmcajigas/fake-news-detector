@@ -91,10 +91,10 @@ streamlit run app.py
 ## Despliegue
 
 La aplicacion esta desplegada en Streamlit Cloud:
-[enlace aqui]
+[[FakeNews APP](https://fake-news-detector-uao.streamlit.app/)]
 
 El modelo fine-tuned esta disponible en HuggingFace Hub:
-[enlace aqui]
+[[FakeNews](https://huggingface.co/jmcajigas/roberta-fakenews-welface)]
 
 ## Limitaciones
 
@@ -110,3 +110,22 @@ news basado unicamente en texto sin verificacion factual externa.
 - **Framework ML:** HuggingFace Transformers + PyTorch
 - **Interfaz:** Streamlit
 - **Gestion de dependencias:** UV
+
+## Evaluacion con noticias externas al dataset
+
+Al probar el sistema con noticias no pertenecientes a WELFake
+se observaron inconsistencias en las predicciones. Esto confirma
+la limitacion ya documentada: el modelo aprendio patrones
+estilisticos de las fuentes que componen WELFake mas que
+indicadores universales de desinformacion.
+
+El Modelo 2 muestra mayor sensibilidad a esta limitacion porque
+su base de conocimiento esta compuesta exclusivamente por noticias
+del mismo dataset, lo que reduce su capacidad de generalizacion
+a textos de fuentes externas.
+
+Esta es una limitacion conocida en la literatura de deteccion
+de fake news: los modelos entrenados en un dataset especifico
+tienden a aprender caracteristicas de las fuentes mas que
+del contenido en si. Para mejorar la generalizacion se
+requeririan datasets mas diversos o tecnicas de domain adaptation.
