@@ -1,0 +1,7 @@
+streamlit
+transformers
+sentence-transformers
+torch
+pandas
+numpy
+huggingface-hub

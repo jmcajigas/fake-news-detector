@@ -1,0 +1,12 @@
+{
+  "model_name": "roberta-base",
+  "hf_repo": "jmcajigas/roberta-fakenews-welface",
+  "st_model": "all-MiniLM-L6-v2",
+  "max_length": 256,
+  "kb_size": 500,
+  "dataset": "WELFake",
+  "labels": {
+    "0": "FAKE",
+    "1": "REAL"
+  }
+}
